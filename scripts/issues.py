@@ -10,6 +10,7 @@ import argparse
 import json
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -54,8 +55,18 @@ def render(issues: list) -> str:
     return "\n".join(lines)
 
 
-def gh(*args: str) -> str:
-    return subprocess.run(["gh", *args], check=True, capture_output=True, text=True, cwd=ROOT).stdout
+def gh(*args: str, attempts: int = 4) -> str:
+    """Run `gh`, waiting and retrying when GitHub says we are going too fast."""
+    for attempt in range(1, attempts + 1):
+        done = subprocess.run(["gh", *args], capture_output=True, text=True, cwd=ROOT)
+        if done.returncode == 0:
+            return done.stdout
+        limited = any(t in done.stderr.lower() for t in ("rate limit", "too quickly", "abuse"))
+        if not limited or attempt == attempts:
+            print(f"::error title=gh {args[0]} {args[1]}::{done.stderr.strip()[:300]}")
+            raise SystemExit(done.stderr.strip() or f"gh failed: {args[:2]}")
+        time.sleep(60 * attempt)
+    raise AssertionError("unreachable")  # pragma: no cover
 
 
 def create(issues: list, confirmed: bool) -> None:
@@ -80,7 +91,8 @@ def create(issues: list, confirmed: bool) -> None:
                 "--milestone", issue["milestone"]]
         for label in issue["labels"]:
             args += ["--label", label]
-        print(gh(*args).strip())
+        print(gh(*args).strip(), flush=True)
+        time.sleep(3)               # stay under GitHub's content-creation limit
 
 
 def main() -> int:

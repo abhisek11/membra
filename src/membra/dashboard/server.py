@@ -14,13 +14,14 @@ import logging
 import secrets
 import time
 from collections import Counter
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 from importlib import resources
 from urllib.parse import parse_qs, urlsplit
 
 from ..audit import AuditLog
 from ..engine import Guard
 from ..gateway.server import check_payload
+from ..httpserver import LocalHTTPServer
 
 log = logging.getLogger("membra.dashboard")
 
@@ -157,14 +158,13 @@ def make_handler(audit: AuditLog, guard: Guard, token: str):
 
 def create_dashboard(audit: "AuditLog | None" = None, guard: "Guard | None" = None, *,
                      host: str = "127.0.0.1", port: int = 8200,
-                     token: str = "") -> "tuple[ThreadingHTTPServer, str]":
+                     token: str = "") -> "tuple[LocalHTTPServer, str]":
     """Return ``(server, url)``. Call ``server.serve_forever()`` to run it."""
     if host not in LOOPBACK:
         raise ValueError("the dashboard only listens on loopback; use an SSH tunnel for remote access")
     audit = audit or AuditLog(source="dashboard")
     token = token or secrets.token_urlsafe(24)
     # The "try it" box does not write to the log, so experiments never skew the numbers.
-    server = ThreadingHTTPServer((host, port), make_handler(audit, guard or Guard(), token))
-    server.daemon_threads = True
+    server = LocalHTTPServer((host, port), make_handler(audit, guard or Guard(), token))
     shown = f"[{host}]" if ":" in host else host
     return server, f"http://{shown}:{server.server_address[1]}/#{token}"

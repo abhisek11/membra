@@ -157,3 +157,25 @@ def test_check_endpoint(stack):
 def test_public_bind_needs_token():
     with pytest.raises(ValueError):
         create_server(host="0.0.0.0", port=0)
+
+
+def test_servers_start_without_reverse_dns(monkeypatch):
+    """A slow resolver (common on macOS) must not delay start-up."""
+    import socket
+
+    from membra.dashboard import create_dashboard
+
+    def forbidden(*a):
+        raise AssertionError("reverse DNS lookup at start-up")
+
+    monkeypatch.setattr(socket, "getfqdn", forbidden)
+    create_server(port=0).server_close()
+    create_dashboard(port=0)[0].server_close()
+
+
+def test_ipv6_loopback():
+    try:
+        server = create_server(host="::1", port=0)
+    except OSError:
+        pytest.skip("no IPv6 loopback here")
+    server.server_close()

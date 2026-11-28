@@ -15,15 +15,22 @@ import tempfile
 import threading
 import urllib.error
 import urllib.request
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 
 FAILED: list = []
+
+
+def annotate(text: str) -> None:
+    """Show failures on the GitHub run page, which is readable without the full log."""
+    if os.environ.get("GITHUB_ACTIONS"):
+        print("::error title=smoke test::" + text.replace("%", "%25").replace("\r", "").replace("\n", "%0A"))
 
 
 def check(name: str, ok: bool, detail: str = "") -> None:
     print(f"{'PASS' if ok else 'FAIL'}  {name}" + (f"  ({detail})" if detail and not ok else ""))
     if not ok:
         FAILED.append(name)
+        annotate(f"{name}: {detail[-500:]}")
 
 
 class FakeModel(BaseHTTPRequestHandler):
@@ -143,7 +150,9 @@ def _http(url, body=None, headers=None):
 
 
 def _gateway(membra, env, home) -> None:
-    model = ThreadingHTTPServer(("127.0.0.1", 0), FakeModel)
+    from membra.httpserver import LocalHTTPServer  # the installed package under test
+
+    model = LocalHTTPServer(("127.0.0.1", 0), FakeModel)
     threading.Thread(target=model.serve_forever, daemon=True).start()
     upstream = f"http://127.0.0.1:{model.server_address[1]}"
     process, url = _start([*membra, "gateway", "--port", "0", "--openai-upstream", upstream],
@@ -175,4 +184,8 @@ def _dashboard(membra, env, home) -> None:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception as error:
+        annotate(f"{type(error).__name__}: {error}")
+        raise

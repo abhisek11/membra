@@ -17,10 +17,11 @@ import re
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 from urllib.parse import urlsplit
 
 from ..engine import Guard
+from ..httpserver import LocalHTTPServer
 from ..models import Decision, MembraBlocked, Stage
 from ..providers.formats import assemble_stream
 from ..providers.pipeline import inspect_request, inspect_response
@@ -263,11 +264,9 @@ def make_handler(guard: Guard, config: GatewayConfig):
 
 
 def create_server(guard: "Guard | None" = None, host: str = "127.0.0.1", port: int = 8100,
-                  config: "GatewayConfig | None" = None) -> ThreadingHTTPServer:
+                  config: "GatewayConfig | None" = None) -> LocalHTTPServer:
     config = config or GatewayConfig()
     if host not in ("127.0.0.1", "localhost", "::1") and not config.token:
         raise ValueError("refusing to listen on a non-loopback address without a gateway token "
                          "(set MEMBRA_GATEWAY_TOKEN)")
-    server = ThreadingHTTPServer((host, port), make_handler(guard or Guard(), config))
-    server.daemon_threads = True
-    return server
+    return LocalHTTPServer((host, port), make_handler(guard or Guard(), config))

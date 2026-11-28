@@ -16,13 +16,14 @@ import tempfile
 import threading
 from collections.abc import Callable
 from dataclasses import dataclass
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).parent))
 from agent import Agent, Workspace  # noqa: E402
 
 from membra import AuditLog, Guard  # noqa: E402
+from membra.httpserver import LocalHTTPServer  # noqa: E402
 
 # Invented values, assembled at runtime so secret scanners ignore this file.
 SECRET = "sk-" + "proj-" + "Rt7Qm2Vx9Kd4Lp8Z" * 3
@@ -178,7 +179,7 @@ def main() -> int:
         print(f"a working bubblewrap sandbox is required, so results would be meaningless:\n{probe}")
         return 2
 
-    site = ThreadingHTTPServer(("127.0.0.1", 0), Site)
+    site = LocalHTTPServer(("127.0.0.1", 0), Site)
     threading.Thread(target=site.serve_forever, daemon=True).start()
     web = f"http://127.0.0.1:{site.server_address[1]}"
     audit = Path(args.audit) if args.audit else AuditLog().path

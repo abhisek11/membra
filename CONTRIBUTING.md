@@ -24,6 +24,9 @@ OpenClaw bridge: `cd packages/openclaw && MEMBRA_BIN=$(which membra) npm test`.
 Browse the [issue list](docs/ISSUES.md) or GitHub issues; `good first issue` ones need no deep
 knowledge. Comment on an issue before starting so work is not duplicated.
 
+Maintainers: add backlog items to `.github/issues.json`, run `python scripts/issues.py --write`,
+and merge. The *Sync issues* workflow creates the new ones (matched by title).
+
 ## Pull requests
 
 - Branch from `main`; keep one topic per PR.

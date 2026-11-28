@@ -1,0 +1,26 @@
+# Creates any issue listed in .github/issues.json that does not exist yet.
+# Existing issues (open or closed) are matched by title and left alone.
+name: Sync issues
+on:
+  push:
+    branches: [main]
+    paths: [.github/issues.json, .github/workflows/issues.yml, scripts/issues.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: sync-issues
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.repository == 'abhisek11/membra'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/issues.py --create --yes
+        env:
+          GH_TOKEN: ${{ github.token }}
