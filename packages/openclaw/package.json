@@ -1,0 +1,11 @@
+{
+  "name": "membra-openclaw",
+  "version": "0.2.0",
+  "description": "OpenClaw plugin: check every tool call with Membra before it runs.",
+  "type": "module",
+  "files": ["index.js", "bridge.js", "openclaw.plugin.json", "README.md"],
+  "openclaw": { "extensions": ["./index.js"] },
+  "scripts": { "test": "node --test test/bridge.test.js" },
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/abhisek11/membra.git", "directory": "packages/openclaw" }
+}

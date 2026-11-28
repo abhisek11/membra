@@ -1,0 +1,22 @@
+name: Live verification report
+description: You ran an integration against the real tool
+labels: ["verification"]
+body:
+  - type: textarea
+    id: tool
+    attributes:
+      label: Tool and exact version
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What blocked, what did not
+    validations:
+      required: true
+  - type: textarea
+    id: payload
+    attributes:
+      label: Hook payloads you observed (remove secrets and paths)
+    validations:
+      required: false

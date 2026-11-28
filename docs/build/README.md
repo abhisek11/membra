@@ -1,3 +1,6 @@
+> **Superseded.** This is the earlier hand-build guide, kept as a record. The package now
+> exists in `src/membra/`; see the [README](../../README.md) and [issue list](../ISSUES.md).
+
 # Building Membra — a step-by-step guide
 
 > **Membra** — the open-source *immune system* for AI agents. It learns your

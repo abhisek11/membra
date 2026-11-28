@@ -1,0 +1,22 @@
+name: Feature or integration
+description: Propose a rule, integration or improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What risk or need does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed approach
+    validations:
+      required: false
+  - type: textarea
+    id: refs
+    attributes:
+      label: References (docs, CVE, CWE)
+    validations:
+      required: false

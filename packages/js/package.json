@@ -1,0 +1,15 @@
+{
+  "name": "membra-guard",
+  "version": "0.2.0",
+  "description": "JavaScript client for the Membra gateway: guardrails for LLM apps and AI agents.",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
+  "files": ["index.js", "index.d.ts", "README.md"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/client.test.js" },
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/abhisek11/membra.git", "directory": "packages/js" },
+  "keywords": ["llm-security", "prompt-injection", "guardrails", "ai-agents"]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "membra",
+  "name": "Membra Guard",
+  "description": "Blocks or asks for approval on risky tool calls.",
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "additionalProperties": false }
+}

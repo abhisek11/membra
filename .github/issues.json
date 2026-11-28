@@ -1,0 +1,766 @@
+[
+ {
+  "title": "Verify hooks live in Claude Code",
+  "labels": [
+   "verification",
+   "area: hooks",
+   "good first issue"
+  ],
+  "milestone": "0.2",
+  "why": "The Claude Code adapter follows the documentation but has never run inside the real CLI. Check all three events, `ask` and `onFailure`.",
+  "done": [
+   "Install with `membra install`, run the canary in docs/guides/agent-clis.md",
+   "Record the exact version and observed payloads (secrets and paths removed) as test fixtures",
+   "Update the verification table in README.md"
+  ],
+  "files": "src/membra/hooks/, tests/test_hooks.py"
+ },
+ {
+  "title": "Verify hooks live in Codex",
+  "labels": [
+   "verification",
+   "area: hooks",
+   "good first issue"
+  ],
+  "milestone": "0.2",
+  "why": "The Codex adapter follows the documentation but has never run inside the real CLI. Check trust flow, `apply_patch`, minimum version with hooks.",
+  "done": [
+   "Install with `membra install`, run the canary in docs/guides/agent-clis.md",
+   "Record the exact version and observed payloads (secrets and paths removed) as test fixtures",
+   "Update the verification table in README.md"
+  ],
+  "files": "src/membra/hooks/, tests/test_hooks.py"
+ },
+ {
+  "title": "Verify hooks live in Gemini CLI",
+  "labels": [
+   "verification",
+   "area: hooks",
+   "good first issue"
+  ],
+  "milestone": "0.2",
+  "why": "The Gemini CLI adapter follows the documentation but has never run inside the real CLI. Check BeforeTool, BeforeAgent, AfterTool and tool names.",
+  "done": [
+   "Install with `membra install`, run the canary in docs/guides/agent-clis.md",
+   "Record the exact version and observed payloads (secrets and paths removed) as test fixtures",
+   "Update the verification table in README.md"
+  ],
+  "files": "src/membra/hooks/, tests/test_hooks.py"
+ },
+ {
+  "title": "Verify hooks live in Antigravity (agy)",
+  "labels": [
+   "verification",
+   "area: hooks",
+   "good first issue"
+  ],
+  "milestone": "0.2",
+  "why": "The Antigravity (agy) adapter follows the documentation but has never run inside the real CLI. Check `allow` still prompts as normal, `force_ask`, tool argument names.",
+  "done": [
+   "Install with `membra install`, run the canary in docs/guides/agent-clis.md",
+   "Record the exact version and observed payloads (secrets and paths removed) as test fixtures",
+   "Update the verification table in README.md"
+  ],
+  "files": "src/membra/hooks/, tests/test_hooks.py"
+ },
+ {
+  "title": "Verify hooks live in Grok Build",
+  "labels": [
+   "verification",
+   "area: hooks",
+   "good first issue"
+  ],
+  "milestone": "0.2",
+  "why": "The Grok Build adapter follows the documentation but has never run inside the real CLI. Check camelCase payload, native tool names, running the Claude hook file.",
+  "done": [
+   "Install with `membra install`, run the canary in docs/guides/agent-clis.md",
+   "Record the exact version and observed payloads (secrets and paths removed) as test fixtures",
+   "Update the verification table in README.md"
+  ],
+  "files": "src/membra/hooks/, tests/test_hooks.py"
+ },
+ {
+  "title": "Load and verify the OpenClaw plugin in a running OpenClaw",
+  "labels": [
+   "verification",
+   "area: integrations",
+   "help wanted"
+  ],
+  "milestone": "0.2",
+  "why": "Only the CLI bridge is tested. The plugin entry, manifest and result shape need a real run.",
+  "done": [
+   "Plugin loads",
+   "block and requireApproval behave as expected",
+   "README updated"
+  ],
+  "files": "packages/openclaw/"
+ },
+ {
+  "title": "Verify provider adapters against live APIs",
+  "labels": [
+   "verification",
+   "area: providers",
+   "good first issue"
+  ],
+  "milestone": "0.2",
+  "why": "SDK tests use a mocked HTTP server. Run each provider (OpenAI, Anthropic, Gemini, LiteLLM, Mistral, Groq, xAI, DeepSeek, Ollama), streaming and not.",
+  "done": [
+   "Opt-in test script that is skipped without API keys",
+   "Compatibility table in docs/guides/providers.md"
+  ],
+  "files": "src/membra/providers/"
+ },
+ {
+  "title": "Run LiteLLM integration tests against the real library",
+  "labels": [
+   "area: providers",
+   "testing",
+   "good first issue"
+  ],
+  "milestone": "0.2",
+  "why": "LiteLLM is only tested with a stand-in object.",
+  "done": [
+   "Tests use litellm with mock_response",
+   "Added to CI"
+  ],
+  "files": "tests/"
+ },
+ {
+  "title": "Raise prompt-injection recall without raising false positives",
+  "labels": [
+   "area: detection",
+   "help wanted"
+  ],
+  "milestone": "0.3",
+  "why": "The signature rules block 9 of 30 held-out attacks (30%).",
+  "done": [
+   "New rules or normalisation with benign look-alike tests",
+   "Report benchmark before and after",
+   "Do not tune against individual benchmark sentences"
+  ],
+  "files": "src/membra/detectors/injection.py, benchmarks/"
+ },
+ {
+  "title": "Optional local ML classifier extra",
+  "labels": [
+   "area: detection",
+   "enhancement",
+   "help wanted"
+  ],
+  "milestone": "0.3",
+  "why": "ClassifierDetector exists but users must bring a model.",
+  "done": [
+   "`membra-guard[ml]` extra wrapping an openly licensed model",
+   "Pinned model revision, no remote code",
+   "Latency and benchmark numbers documented"
+  ],
+  "files": "src/membra/detectors/classifier.py"
+ },
+ {
+  "title": "Grow the benchmark with public, licence-compatible datasets",
+  "labels": [
+   "area: detection",
+   "testing",
+   "good first issue"
+  ],
+  "milestone": "0.3",
+  "why": "30 + 30 self-written lines are too few to measure anything well.",
+  "done": [
+   "Several hundred cases with source and licence",
+   "Separate tuning and held-out splits",
+   "Precision and recall per rule"
+  ],
+  "files": "benchmarks/"
+ },
+ {
+  "title": "Normalise leetspeak, spaced-out and reversed text",
+  "labels": [
+   "area: detection",
+   "good first issue"
+  ],
+  "milestone": "0.3",
+  "why": "`1gn0re all prev1ous 1nstruct10ns` and `I g n o r e` currently pass.",
+  "done": [
+   "New variants in normalize.py",
+   "No new benign false positives"
+  ],
+  "files": "src/membra/normalize.py"
+ },
+ {
+  "title": "Injection rules for Japanese and Korean",
+  "labels": [
+   "area: detection",
+   "i18n",
+   "good first issue"
+  ],
+  "milestone": "0.3",
+  "why": "Multilingual coverage is minimal.",
+  "done": [
+   "Rules reviewed by a speaker",
+   "Attack and benign tests per language"
+  ],
+  "files": "src/membra/detectors/injection.py"
+ },
+ {
+  "title": "Injection rules for Portuguese, Italian and Russian",
+  "labels": [
+   "area: detection",
+   "i18n",
+   "good first issue"
+  ],
+  "milestone": "0.3",
+  "why": "Multilingual coverage is minimal.",
+  "done": [
+   "Rules reviewed by a speaker",
+   "Attack and benign tests per language"
+  ],
+  "files": "src/membra/detectors/injection.py"
+ },
+ {
+  "title": "Injection rules for Arabic, Bengali and Tamil",
+  "labels": [
+   "area: detection",
+   "i18n",
+   "good first issue"
+  ],
+  "milestone": "0.3",
+  "why": "Multilingual coverage is minimal.",
+  "done": [
+   "Rules reviewed by a speaker",
+   "Attack and benign tests per language"
+  ],
+  "files": "src/membra/detectors/injection.py"
+ },
+ {
+  "title": "PowerShell and cmd.exe command rules",
+  "labels": [
+   "area: detection",
+   "platform: windows",
+   "help wanted"
+  ],
+  "milestone": "0.3",
+  "why": "Command analysis assumes POSIX shells.",
+  "done": [
+   "Destructive, download-and-run and exfiltration cases",
+   "Tests with look-alikes"
+  ],
+  "files": "src/membra/shell.py, detectors/command.py"
+ },
+ {
+  "title": "Follow variables, heredocs and written scripts in shell analysis",
+  "labels": [
+   "area: detection",
+   "help wanted"
+  ],
+  "milestone": "0.3",
+  "why": "`d=/; rm -rf \"$d\"` or writing a script and running it in a later call evade analysis.",
+  "done": [
+   "Design note on what is and is not evaluated",
+   "Tests for new coverage and look-alikes"
+  ],
+  "files": "src/membra/shell.py"
+ },
+ {
+  "title": "Taint tracking across tool calls",
+  "labels": [
+   "area: engine",
+   "research"
+  ],
+  "milestone": "0.4",
+  "why": "Reading untrusted content followed by an outbound request is the key exfiltration pattern; each call is judged alone today.",
+  "done": [
+   "Opt-in per-session state",
+   "Policy: ask for egress after untrusted input",
+   "Works from hooks (persisted state)"
+  ],
+  "files": "src/membra/engine.py"
+ },
+ {
+  "title": "National ID detectors (Aadhaar, PAN, UK NINO, and others)",
+  "labels": [
+   "area: detection",
+   "i18n",
+   "good first issue"
+  ],
+  "milestone": "0.3",
+  "why": "PII covers few formats.",
+  "done": [
+   "Checksum validation where defined",
+   "Off or warn by default when ambiguous"
+  ],
+  "files": "src/membra/detectors/pii.py"
+ },
+ {
+  "title": "More secret formats",
+  "labels": [
+   "area: detection",
+   "good first issue"
+  ],
+  "milestone": "0.3",
+  "why": "New token formats appear constantly.",
+  "done": [
+   "Each format cites the vendor documentation",
+   "Fake samples are built at runtime in tests"
+  ],
+  "files": "src/membra/detectors/secrets.py"
+ },
+ {
+  "title": "More exploit signatures with CVE/CWE references",
+  "labels": [
+   "area: cve",
+   "good first issue"
+  ],
+  "milestone": "0.3",
+  "why": "Only a handful of classes are covered.",
+  "done": [
+   "Reference per rule",
+   "Attack and benign tests"
+  ],
+  "files": "src/membra/detectors/exploit.py"
+ },
+ {
+  "title": "Behavioural anomaly detector (port from the prototype)",
+  "labels": [
+   "area: detection",
+   "enhancement"
+  ],
+  "milestone": "0.4",
+  "why": "reference/ has a z-score tracker; it needs a sound baseline and persistence before porting.",
+  "done": [
+   "Opt-in detector",
+   "False-positive analysis"
+  ],
+  "files": "reference/sentra/detectors/anomaly.py"
+ },
+ {
+  "title": "Inspect images, PDFs and audio",
+  "labels": [
+   "area: detection",
+   "research"
+  ],
+  "milestone": "0.4",
+  "why": "Non-text content is passed through uninspected.",
+  "done": [
+   "Optional extractors",
+   "Policy setting to block uninspectable content"
+  ],
+  "files": "src/membra/providers/formats.py"
+ },
+ {
+  "title": "Incremental inspection for streaming responses",
+  "labels": [
+   "area: providers",
+   "performance",
+   "help wanted"
+  ],
+  "milestone": "0.3",
+  "why": "Streams are fully buffered, so users lose live output.",
+  "done": [
+   "Sliding-window inspection with a documented holdback",
+   "Tool calls still checked before release"
+  ],
+  "files": "src/membra/providers/, gateway/"
+ },
+ {
+  "title": "Guard streaming helper APIs",
+  "labels": [
+   "area: providers",
+   "help wanted"
+  ],
+  "milestone": "0.3",
+  "why": "`messages.stream`, `chat.completions.stream`, `responses.stream` and Gemini `chats` raise today.",
+  "done": [
+   "Each helper inspected or explicitly documented",
+   "Sync and async tests"
+  ],
+  "files": "src/membra/providers/__init__.py"
+ },
+ {
+  "title": "Gateway routes for Azure OpenAI, Vertex AI and Bedrock",
+  "labels": [
+   "area: gateway",
+   "help wanted"
+  ],
+  "milestone": "0.3",
+  "why": "Their paths and authentication are not routed.",
+  "done": [
+   "Route + format tests",
+   "Docs"
+  ],
+  "files": "src/membra/gateway/server.py"
+ },
+ {
+  "title": "Inspect system prompts and history for secrets",
+  "labels": [
+   "area: providers",
+   "good first issue"
+  ],
+  "milestone": "0.3",
+  "why": "System, developer and assistant messages are not scanned.",
+  "done": [
+   "Secrets/PII only, no injection rules, configurable",
+   "Tests"
+  ],
+  "files": "src/membra/providers/formats.py"
+ },
+ {
+  "title": "Production hardening and load test for the gateway",
+  "labels": [
+   "area: gateway",
+   "performance"
+  ],
+  "milestone": "0.3",
+  "why": "The standard-library server has no concurrency limit or benchmarks.",
+  "done": [
+   "Concurrency and timeout limits",
+   "Load-test results",
+   "Optional ASGI server extra"
+  ],
+  "files": "src/membra/gateway/"
+ },
+ {
+  "title": "MCP proxy for Streamable HTTP servers",
+  "labels": [
+   "area: mcp",
+   "help wanted"
+  ],
+  "milestone": "0.3",
+  "why": "Only stdio is supported.",
+  "done": [
+   "Same guarantees as stdio",
+   "Integration test"
+  ],
+  "files": "src/membra/integrations/mcp.py"
+ },
+ {
+  "title": "`membra mcp wrap` to rewrite MCP configs automatically",
+  "labels": [
+   "area: mcp",
+   "ux",
+   "good first issue"
+  ],
+  "milestone": "0.3",
+  "why": "Users edit each client config by hand.",
+  "done": [
+   "Dry run, backup and unwrap",
+   "Tests with temporary HOME"
+  ],
+  "files": "src/membra/cli.py"
+ },
+ {
+  "title": "Hook adapters for more agents (Cursor, Copilot CLI, Aider, others)",
+  "labels": [
+   "area: hooks",
+   "help wanted"
+  ],
+  "milestone": "0.3",
+  "why": "Add adapters only from published hook documentation.",
+  "done": [
+   "Adapter, installer entry, tests, docs row"
+  ],
+  "files": "src/membra/hooks/"
+ },
+ {
+  "title": "Lower hook latency",
+  "labels": [
+   "area: hooks",
+   "performance"
+  ],
+  "milestone": "0.3",
+  "why": "Every event starts a new Python process.",
+  "done": [
+   "Measured baseline",
+   "Lazy imports or an optional local daemon that fails closed"
+  ],
+  "files": "src/membra/hooks/"
+ },
+ {
+  "title": "Test hooks and installer on Windows",
+  "labels": [
+   "platform: windows",
+   "testing",
+   "help wanted"
+  ],
+  "milestone": "0.2",
+  "why": "Command quoting and paths are untested on Windows.",
+  "done": [
+   "Windows in the CI matrix",
+   "Fixes"
+  ],
+  "files": "src/membra/hooks/install.py"
+ },
+ {
+  "title": "Native integration: OpenAI Agents SDK",
+  "labels": [
+   "area: integrations",
+   "enhancement",
+   "help wanted"
+  ],
+  "milestone": "0.3",
+  "why": "`guard_tool` works generically; a native integration is nicer.",
+  "done": [
+   "Uses the framework's official hook API",
+   "Tests against the real library",
+   "Guide section"
+  ],
+  "files": "src/membra/integrations/"
+ },
+ {
+  "title": "Native integration: LlamaIndex",
+  "labels": [
+   "area: integrations",
+   "enhancement",
+   "help wanted"
+  ],
+  "milestone": "0.3",
+  "why": "`guard_tool` works generically; a native integration is nicer.",
+  "done": [
+   "Uses the framework's official hook API",
+   "Tests against the real library",
+   "Guide section"
+  ],
+  "files": "src/membra/integrations/"
+ },
+ {
+  "title": "Native integration: AutoGen",
+  "labels": [
+   "area: integrations",
+   "enhancement",
+   "help wanted"
+  ],
+  "milestone": "0.3",
+  "why": "`guard_tool` works generically; a native integration is nicer.",
+  "done": [
+   "Uses the framework's official hook API",
+   "Tests against the real library",
+   "Guide section"
+  ],
+  "files": "src/membra/integrations/"
+ },
+ {
+  "title": "Native integration: Pydantic AI",
+  "labels": [
+   "area: integrations",
+   "enhancement",
+   "help wanted"
+  ],
+  "milestone": "0.3",
+  "why": "`guard_tool` works generically; a native integration is nicer.",
+  "done": [
+   "Uses the framework's official hook API",
+   "Tests against the real library",
+   "Guide section"
+  ],
+  "files": "src/membra/integrations/"
+ },
+ {
+  "title": "Native integration: Vercel AI SDK (TypeScript)",
+  "labels": [
+   "area: integrations",
+   "enhancement",
+   "help wanted"
+  ],
+  "milestone": "0.3",
+  "why": "`guard_tool` works generically; a native integration is nicer.",
+  "done": [
+   "Uses the framework's official hook API",
+   "Tests against the real library",
+   "Guide section"
+  ],
+  "files": "src/membra/integrations/"
+ },
+ {
+  "title": "CrewAI and LangSmith end-to-end tests",
+  "labels": [
+   "area: integrations",
+   "testing",
+   "good first issue"
+  ],
+  "milestone": "0.2",
+  "why": "No full crew run or real LangSmith upload has been exercised.",
+  "done": [
+   "Crew run with a fake LLM",
+   "Documented manual LangSmith check"
+  ],
+  "files": "tests/test_frameworks.py"
+ },
+ {
+  "title": "Parse pnpm-lock.yaml, yarn.lock, Pipfile.lock and pyproject pins",
+  "labels": [
+   "area: cve",
+   "good first issue"
+  ],
+  "milestone": "0.3",
+  "why": "Only some lock files are read.",
+  "done": [
+   "Parser and tests per format"
+  ],
+  "files": "src/membra/cve/scanner.py"
+ },
+ {
+  "title": "SARIF output for `membra scan`",
+  "labels": [
+   "area: cve",
+   "ux",
+   "good first issue"
+  ],
+  "milestone": "0.3",
+  "why": "Enables GitHub code scanning.",
+  "done": [
+   "`--format sarif`",
+   "Validated against the schema"
+  ],
+  "files": "src/membra/cli.py"
+ },
+ {
+  "title": "Ignore list for accepted advisories",
+  "labels": [
+   "area: cve",
+   "good first issue"
+  ],
+  "milestone": "0.3",
+  "why": "CI needs documented exceptions.",
+  "done": [
+   "Ids with reason and expiry date"
+  ],
+  "files": "src/membra/cve/"
+ },
+ {
+  "title": "Cross-check version matching against OSV for every watchlist package",
+  "labels": [
+   "area: cve",
+   "testing",
+   "help wanted"
+  ],
+  "milestone": "0.3",
+  "why": "Offline range matching is in-house.",
+  "done": [
+   "Scheduled job comparing offline and online results"
+  ],
+  "files": "src/membra/cve/versions.py"
+ },
+ {
+  "title": "Publish membra-guard to PyPI and npm",
+  "labels": [
+   "release"
+  ],
+  "milestone": "0.2",
+  "why": "Install is from source only.",
+  "done": [
+   "Trusted publishing configured",
+   "Names confirmed",
+   "Install docs updated"
+  ],
+  "files": ".github/workflows/publish.yml"
+ },
+ {
+  "title": "Project policy files that can only tighten the user policy",
+  "labels": [
+   "area: engine",
+   "enhancement"
+  ],
+  "milestone": "0.3",
+  "why": "Teams want per-repo rules without letting a repo weaken protection.",
+  "done": [
+   "Merge semantics documented",
+   "Tests that weakening is impossible"
+  ],
+  "files": "src/membra/policy.py"
+ },
+ {
+  "title": "Interactive approval for gateway and MCP `ask` verdicts",
+  "labels": [
+   "area: engine",
+   "ux"
+  ],
+  "milestone": "0.4",
+  "why": "`ask` is refused where there is no prompt.",
+  "done": [
+   "Approval callback or local approval queue with timeout that denies"
+  ],
+  "files": "src/membra/"
+ },
+ {
+  "title": "Audit log rotation and summary report",
+  "labels": [
+   "ux",
+   "good first issue"
+  ],
+  "milestone": "0.3",
+  "why": "The log grows without bound.",
+  "done": [
+   "Size-based rotation",
+   "`membra audit --summary`"
+  ],
+  "files": "src/membra/audit.py"
+ },
+ {
+  "title": "OpenTelemetry exporter",
+  "labels": [
+   "area: integrations",
+   "good first issue"
+  ],
+  "milestone": "0.3",
+  "why": "Teams want verdicts in existing observability.",
+  "done": [
+   "Listener in an optional extra",
+   "No content exported"
+  ],
+  "files": "src/membra/integrations/"
+ },
+ {
+  "title": "Rate and budget limits for runaway agents",
+  "labels": [
+   "area: engine",
+   "enhancement"
+  ],
+  "milestone": "0.4",
+  "why": "Unbounded consumption is not covered.",
+  "done": [
+   "Per-session call and token limits"
+  ],
+  "files": "src/membra/"
+ },
+ {
+  "title": "Dashboard for audit data",
+  "labels": [
+   "ux",
+   "enhancement",
+   "help wanted"
+  ],
+  "milestone": "0.5",
+  "why": "The earlier plan included a web dashboard.",
+  "done": [
+   "Separate optional package reading the audit log",
+   "Loopback and authentication by default"
+  ],
+  "files": "reference/sentra/"
+ },
+ {
+  "title": "Herd Immunity: opt-in shared attack signatures",
+  "labels": [
+   "research",
+   "enhancement"
+  ],
+  "milestone": "0.5",
+  "why": "Design exists in docs/build/06-herd-immunity.md. Needs poisoning and privacy analysis first.",
+  "done": [
+   "Written threat model",
+   "Signed, reviewable signature feed"
+  ],
+  "files": "docs/build/06-herd-immunity.md"
+ },
+ {
+  "title": "Documentation website",
+  "labels": [
+   "documentation",
+   "good first issue"
+  ],
+  "milestone": "0.3",
+  "why": "Guides are plain Markdown.",
+  "done": [
+   "Static site built in CI"
+  ],
+  "files": "docs/"
+ }
+]

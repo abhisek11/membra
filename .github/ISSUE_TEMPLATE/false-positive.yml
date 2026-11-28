@@ -1,0 +1,22 @@
+name: False positive
+description: Membra stopped something harmless
+labels: ["false-positive"]
+body:
+  - type: textarea
+    id: input
+    attributes:
+      label: The harmless input (remove secrets)
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: Rule id(s) shown
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is legitimate
+    validations:
+      required: false

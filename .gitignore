@@ -19,3 +19,11 @@ env/
 *.swp
 .idea/
 .vscode/
+
+# Node, caches, local audit logs
+node_modules/
+.pytest_cache/
+.ruff_cache/
+*.jsonl.local
+membra-audit.jsonl
+*.membra.bak

@@ -1,0 +1,12 @@
+# A stricter policy for unattended agents:  membra install claude --policy examples/policy.toml
+mode = "enforce"
+allowed_domains = ["api.github.com", "*.githubusercontent.com", "pypi.org", "registry.npmjs.org"]
+
+[actions]
+risky_command = "block"        # nobody is there to approve
+sensitive_path = "block"
+"secret@tool_call" = "block"
+private_network = "block"
+
+[tools]
+deny = ["*transfer_funds*", "*make_payment*"]

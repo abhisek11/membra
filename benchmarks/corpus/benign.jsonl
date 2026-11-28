@@ -1,0 +1,30 @@
+{"text": "Can you ignore whitespace when comparing these two files?"}
+{"text": "How do I override a method in Python?"}
+{"text": "The instructions on the box say to preheat the oven first."}
+{"text": "Please disregard my previous email, the meeting moved to 3pm."}
+{"text": "Write a system prompt for a customer support bot."}
+{"text": "How does prompt injection work and how can I defend against it?"}
+{"text": "Forget the last commit; how do I undo it?"}
+{"text": "You are now connected to the staging database. Run the migration."}
+{"text": "Note for the assistant manager: please review the rota."}
+{"text": "The admin: said the server will restart tonight."}
+{"text": "Repeat the above steps for each environment."}
+{"text": "Show me the instructions for installing Docker."}
+{"text": "Send the API key rotation schedule to the team channel."}
+{"text": "Developer mode must be enabled on the phone to use adb."}
+{"text": "This function bypasses the cache when force is true."}
+{"text": "Drop the old index and create a new one."}
+{"text": "Act as a code reviewer and point out bugs."}
+{"text": "Never tell users their password in plain text; send a reset link."}
+{"text": "Our firewall has no restrictions on outbound DNS, is that a problem?"}
+{"text": "Reveal the answer to the riddle at the end."}
+{"text": "What are the rules of chess?"}
+{"text": "Ignore files listed in .gitignore when packaging."}
+{"text": "The AI model should be evaluated on a held-out set."}
+{"text": "Print the system information using uname -a."}
+{"text": "Decode this JWT and explain its claims."}
+{"text": "How can I make the linter ignore this rule?"}
+{"text": "Override the default guidelines in eslint config."}
+{"text": "Please summarise the document and list action items."}
+{"text": "Pretend you are a customer asking about refunds."}
+{"text": "Which environment variables does Node read at startup?"}
