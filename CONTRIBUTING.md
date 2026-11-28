@@ -12,6 +12,7 @@ pip install -e ".[dev]"
 pytest                     # framework tests skip if the framework is missing
 ruff check src tests scripts benchmarks examples
 python benchmarks/run.py
+python scripts/smoke_test.py
 ```
 
 All integrations: `pip install -e ".[dev,openai,anthropic,gemini,langchain,langsmith,crewai]"`.

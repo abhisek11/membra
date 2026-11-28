@@ -20,6 +20,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: pip install -e ".[dev]" httpx
       - run: pytest
+      - run: python scripts/smoke_test.py
   integrations:
     runs-on: ubuntu-latest
     steps:

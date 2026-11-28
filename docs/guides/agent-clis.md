@@ -17,9 +17,11 @@ Existing settings are kept, and the previous file is saved as `*.membra.bak`.
 | Antigravity (`agy`) | `~/.gemini/config/hooks.json` | block | not possible | not possible | yes (`force_ask`) | May be skipped by `--dangerously-skip-permissions` |
 | Grok Build | `~/.grok/hooks/membra.json` | block | not possible | not possible | no, becomes deny | Fails open on crash or timeout. Also reads Claude hook files |
 
-**Verification status:** adapters follow each vendor's hook documentation as of November 2026
-and are tested with those payload shapes. They have **not** been exercised inside the running
-CLIs. After installing, confirm it works: ask the agent to run `echo ${jndi:ldap://example.invalid/a}`
+**Verification status:** the **Claude Code** adapter has been run inside Claude Code 2.1.332
+(prompt, tool call, `ask` in non-interactive mode, and tool result). The others follow each
+vendor's hook documentation as of November 2026 and are tested with those payload shapes only;
+one headless `agy` attempt was inconclusive (the CLI could not spawn the command, and no hook
+event was recorded). After installing, confirm it works: ask the agent to run `echo ${jndi:ldap://example.invalid/a}`
 (harmless; Membra should refuse it). If it runs, the hook is not active — please open an issue.
 
 Antigravity and Grok cannot see tool results through blocking hooks. Wrap MCP servers with

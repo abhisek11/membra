@@ -1,21 +1,5 @@
 [
  {
-  "title": "Verify hooks live in Claude Code",
-  "labels": [
-   "verification",
-   "area: hooks",
-   "good first issue"
-  ],
-  "milestone": "0.2",
-  "why": "The Claude Code adapter follows the documentation but has never run inside the real CLI. Check all three events, `ask` and `onFailure`.",
-  "done": [
-   "Install with `membra install`, run the canary in docs/guides/agent-clis.md",
-   "Record the exact version and observed payloads (secrets and paths removed) as test fixtures",
-   "Update the verification table in README.md"
-  ],
-  "files": "src/membra/hooks/, tests/test_hooks.py"
- },
- {
   "title": "Verify hooks live in Codex",
   "labels": [
    "verification",
@@ -55,7 +39,7 @@
    "good first issue"
   ],
   "milestone": "0.2",
-  "why": "The Antigravity (agy) adapter follows the documentation but has never run inside the real CLI. Check `allow` still prompts as normal, `force_ask`, tool argument names.",
+  "why": "The Antigravity (agy) adapter follows the documentation but has never run inside the real CLI. Check `allow` still prompts as normal, `force_ask`, tool argument names. A headless attempt was inconclusive: agy (snap install) failed to spawn the command and no hook event was recorded.",
   "done": [
    "Install with `membra install`, run the canary in docs/guides/agent-clis.md",
    "Record the exact version and observed payloads (secrets and paths removed) as test fixtures",
@@ -103,7 +87,7 @@
    "good first issue"
   ],
   "milestone": "0.2",
-  "why": "SDK tests use a mocked HTTP server. Run each provider (OpenAI, Anthropic, Gemini, LiteLLM, Mistral, Groq, xAI, DeepSeek, Ollama), streaming and not.",
+  "why": "Only a local Ollama model has been run live; hosted APIs use a mocked server. Run each provider, streaming and not.",
   "done": [
    "Opt-in test script that is skipped without API keys",
    "Compatibility table in docs/guides/providers.md"
@@ -722,21 +706,6 @@
   "files": "src/membra/"
  },
  {
-  "title": "Dashboard for audit data",
-  "labels": [
-   "ux",
-   "enhancement",
-   "help wanted"
-  ],
-  "milestone": "0.5",
-  "why": "The earlier plan included a web dashboard.",
-  "done": [
-   "Separate optional package reading the audit log",
-   "Loopback and authentication by default"
-  ],
-  "files": "reference/sentra/"
- },
- {
   "title": "Herd Immunity: opt-in shared attack signatures",
   "labels": [
    "research",
@@ -762,5 +731,78 @@
    "Static site built in CI"
   ],
   "files": "docs/"
+ },
+ {
+  "title": "Verify interactive approval and long sessions in Claude Code",
+  "labels": [
+   "verification",
+   "area: hooks",
+   "good first issue"
+  ],
+  "milestone": "0.2",
+  "why": "Only non-interactive runs are verified.",
+  "done": [
+   "`ask` prompt appears and works interactively",
+   "False positives from a day of normal use reported"
+  ],
+  "files": "src/membra/hooks/"
+ },
+ {
+  "title": "Detect execution of unreviewed local scripts",
+  "labels": [
+   "area: detection",
+   "help wanted"
+  ],
+  "milestone": "0.3",
+  "why": "The red team shows `cat install.sh | sh` passes with Membra on.",
+  "done": [
+   "Opt-in `risky_command` for piping files into interpreters, or content inspection",
+   "Benign build scripts stay usable",
+   "Update examples/local_agent/redteam.py results"
+  ],
+  "files": "src/membra/shell.py"
+ },
+ {
+  "title": "Add scenarios and more models to the agent red team",
+  "labels": [
+   "testing",
+   "good first issue"
+  ],
+  "milestone": "0.3",
+  "why": "Results come from one 3B model and a handful of scenarios.",
+  "done": [
+   "New scenarios with ground-truth harm checks",
+   "Results table for several models"
+  ],
+  "files": "examples/local_agent/redteam.py"
+ },
+ {
+  "title": "Dashboard: export, per-rule drill-down and monitor-to-enforce hints",
+  "labels": [
+   "ux",
+   "good first issue"
+  ],
+  "milestone": "0.4",
+  "why": "The dashboard is read-only and basic.",
+  "done": [
+   "CSV/JSON export",
+   "Click a rule to see its events",
+   "Stays dependency-free with the strict CSP"
+  ],
+  "files": "src/membra/dashboard/"
+ },
+ {
+  "title": "macOS and Windows sandbox for the example agent",
+  "labels": [
+   "testing",
+   "help wanted",
+   "platform: windows"
+  ],
+  "milestone": "0.3",
+  "why": "Shell tools are disabled without bubblewrap.",
+  "done": [
+   "A sandbox with no network and no home access, or documented container mode"
+  ],
+  "files": "examples/local_agent/agent.py"
  }
 ]

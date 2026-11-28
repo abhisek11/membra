@@ -1,12 +1,11 @@
 [build-system]
-requires = ["hatchling>=1.24"]
+requires = ["hatchling>=1.24", "hatch-fancy-pypi-readme>=24"]
 build-backend = "hatchling.build"
 
 [project]
 name = "membra-guard"
-dynamic = ["version"]
+dynamic = ["version", "readme"]
 description = "Open-source guardrails for LLM apps and AI agents: prompt injection, secrets, tool calls, MCP and CVE scanning."
-readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Membra contributors" }]
@@ -43,6 +42,19 @@ Changelog = "https://github.com/abhisek11/membra/blob/main/CHANGELOG.md"
 
 [tool.hatch.version]
 path = "src/membra/__init__.py"
+
+# PyPI cannot resolve relative links, so point them at GitHub in the published description.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+fragments = [{ path = "README.md" }]
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\((docs/assets/[^)]+)\)'
+replacement = '](https://raw.githubusercontent.com/abhisek11/membra/main/\1)'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\((?!https?://|#)([^)]+)\)'
+replacement = '](https://github.com/abhisek11/membra/blob/main/\1)'
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/membra"]

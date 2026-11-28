@@ -40,7 +40,8 @@ def inspect_request(guard: Guard, fmt: str, body: dict,
 
 
 def inspect_response(guard: Guard, fmt: str, view: dict, target=None,
-                     approver: "Approver | None" = None) -> "tuple[bool, list[Decision]]":
+                     approver: "Approver | None" = None,
+                     check_tool_calls: bool = True) -> "tuple[bool, list[Decision]]":
     """Check the response described by ``view``; write redactions into ``target``
     (defaults to ``view``)."""
     target = view if target is None else target
@@ -52,7 +53,7 @@ def inspect_response(guard: Guard, fmt: str, view: dict, target=None,
         if decision.redacted:
             formats.set_path(target, ref.path, decision.text)
             modified = True
-    for call in calls:
+    for call in calls if check_tool_calls else ():
         decision = enforce(guard.check_tool_call(call.name, call.args), approver)
         decisions.append(decision)
         if decision.redacted:

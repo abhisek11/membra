@@ -224,7 +224,33 @@ def cmd_audit(args) -> int:
 
 def cmd_demo(args) -> int:
     from .demo import run
-    return run()
+    if not args.record:
+        return run()
+    log = AuditLog(args.file or None, source="demo")
+    status = run(Guard(audit=log))
+    print(f"\nrecorded to {log.path}; view it with: membra dashboard")
+    return status
+
+
+def cmd_dashboard(args) -> int:
+    from .dashboard import create_dashboard
+    try:
+        server, url = create_dashboard(AuditLog(args.file or None), Guard(_policy(args)),
+                                       host=args.host, port=args.port)
+    except (ValueError, OSError) as exc:
+        print(f"membra dashboard: {exc}", file=sys.stderr)
+        return 1
+    print(f"Membra dashboard: {url}\nKeep this URL private. Press Ctrl+C to stop.", flush=True)
+    if args.open:
+        import webbrowser
+        webbrowser.open(url)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+    return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -291,7 +317,15 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("-n", type=int, default=20)
     p.add_argument("--file", default="")
 
-    add("demo", cmd_demo, "run an offline demonstration", policy=False)
+    p = add("demo", cmd_demo, "run an offline demonstration", policy=False)
+    p.add_argument("--record", action="store_true", help="write the verdicts to the audit log")
+    p.add_argument("--file", default="", help="audit log to write")
+
+    p = add("dashboard", cmd_dashboard, "local web view of the audit log")
+    p.add_argument("--host", default="127.0.0.1", help="loopback address only")
+    p.add_argument("--port", type=int, default=8200)
+    p.add_argument("--file", default="", help="audit log to read")
+    p.add_argument("--open", action="store_true", help="open it in your browser")
     return parser
 
 

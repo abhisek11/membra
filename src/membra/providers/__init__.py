@@ -86,16 +86,22 @@ def detect(client: Any) -> str:
 
 
 def protect(client: Any, guard: "Guard | None" = None, *, provider: str = "",
-            approver: "Approver | None" = None) -> Any:
+            approver: "Approver | None" = None, check_tool_calls: bool = True) -> Any:
     """Return a guarded proxy of ``client``.
 
     ``approver(decision) -> bool`` is consulted for ``ask`` verdicts; without one
     they are refused. Streaming responses are buffered, inspected, then replayed.
+
+    By default a dangerous tool call proposed by the model raises. Agents that
+    guard the tools themselves (``guard_tool``, middleware) can pass
+    ``check_tool_calls=False`` so the model receives a refusal and can carry on.
+    Only do that when every tool really is guarded.
     """
     name = provider or detect(client)
     if name not in PROFILES:
         raise MembraError(f"unknown provider {name!r}; expected one of {', '.join(PROFILES)}")
-    return _Proxy(client, _Session(guard or Guard(), PROFILES[name], approver), "")
+    session = _Session(guard or Guard(), PROFILES[name], approver, check_tool_calls)
+    return _Proxy(client, session, "")
 
 
 @dataclass
@@ -103,6 +109,7 @@ class _Session:
     guard: Guard
     profile: Profile
     approver: "Approver | None"
+    check_tool_calls: bool = True
 
 
 class _Proxy:
@@ -216,7 +223,7 @@ def _guarded(method, session: _Session, dotted: str, fmt: str):
 def _finish(result, session: _Session, fmt: str, streaming: bool):
     if streaming:
         return _ReplayStream(_check_chunks(list(result), session, fmt))
-    inspect_response(session.guard, fmt, to_plain(result), result, session.approver)
+    inspect_response(session.guard, fmt, to_plain(result), result, session.approver, session.check_tool_calls)
     return result
 
 
@@ -229,7 +236,8 @@ async def _finish_async(awaitable, session: _Session, fmt: str, streaming: bool)
 
 def _check_chunks(chunks: list, session: _Session, fmt: str) -> list:
     view = assemble_stream(fmt, [to_plain(c) for c in chunks])
-    modified, decisions = inspect_response(session.guard, fmt, view, None, session.approver)
+    modified, decisions = inspect_response(session.guard, fmt, view, None, session.approver,
+                                           session.check_tool_calls)
     if modified:
         # Already-split chunks cannot be rewritten safely, so refuse instead.
         raise MembraBlocked(next(d for d in decisions if d.redacted))

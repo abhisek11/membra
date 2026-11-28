@@ -288,3 +288,11 @@ def test_token_counting_and_embeddings_are_inspected():
     assert not server.requests
     with pytest.raises(MembraError):
         _ = openai_client(Server({})).responses.retrieve
+
+
+def test_tool_call_checks_can_be_delegated_to_guarded_tools():
+    openai = pytest.importorskip("openai")
+    server = Server(chat_reply(f"k {FAKE_OPENAI_KEY}", bash_call("rm -rf /")))
+    raw = openai.OpenAI(api_key="t", http_client=server.client())
+    reply = ask(protect(raw, check_tool_calls=False))
+    assert reply.choices[0].message.tool_calls and FAKE_OPENAI_KEY not in reply.choices[0].message.content
