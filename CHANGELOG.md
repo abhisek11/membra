@@ -10,6 +10,7 @@ First version of the `membra` package, rebuilt from the archived prototype.
 - `protect()` for OpenAI, Anthropic, Google GenAI and LiteLLM; HTTP gateway.
 - LangChain, LangGraph, LangSmith, CrewAI and generic tool integrations; stdio MCP proxy.
 - Hooks for Claude Code, Codex, Gemini CLI, Antigravity and Grok Build; OpenClaw plugin.
+- `membra mcp wrap` / `unwrap` to rewrite JSON MCP client configs with dry-run and backups.
 - `membra scan` with an OSV/CISA KEV snapshot.
 - JavaScript gateway client.
 - `membra dashboard`: local web view of the audit log.

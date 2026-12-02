@@ -120,6 +120,24 @@ def cmd_gateway(args) -> int:
 
 
 def cmd_mcp(args) -> int:
+    if args.server[:1] in (["wrap"], ["unwrap"]):
+        from .mcp_wrap import run as run_mcp_wrap
+
+        action = args.server[0]
+        wrap_parser = argparse.ArgumentParser(prog=f"membra mcp {action}")
+        wrap_parser.add_argument("--dry-run", action="store_true", help="print changes without writing")
+        wrap_parser.add_argument("--no-backup", action="store_true", help="do not create a .membra.bak copy")
+        wrap_parser.add_argument("--config", action="append", default=[], help="extra config file to rewrite")
+        wrap_parser.add_argument("--project", default="", help="project directory for config discovery")
+        options = wrap_parser.parse_args(args.server[1:])
+        return run_mcp_wrap(
+            explicit=options.config,
+            project=options.project,
+            dry_run=options.dry_run,
+            no_backup=options.no_backup,
+            unwrap=action == "unwrap",
+        )
+
     from .integrations.mcp import ToolPins, run_proxy, server_id
     command = args.server[1:] if args.server[:1] == ["--"] else args.server
     if not command:
@@ -289,9 +307,13 @@ def build_parser() -> argparse.ArgumentParser:
     for name in ("openai", "anthropic", "gemini"):
         p.add_argument(f"--{name}-upstream", default="")
 
-    p = add("mcp", cmd_mcp, "wrap a stdio MCP server with guardrails")
+    p = add("mcp", cmd_mcp, "wrap a stdio MCP server with guardrails, or rewrite client configs")
     p.add_argument("--repin", action="store_true", help="accept the server's current tool definitions")
-    p.add_argument("server", nargs=argparse.REMAINDER, help="-- command [args...]")
+    p.add_argument(
+        "server",
+        nargs=argparse.REMAINDER,
+        help="-- command [args...], or 'wrap'/'unwrap' followed by config options",
+    )
 
     p = add("scan", cmd_scan, "find known-vulnerable software and risky MCP configs", policy=False)
     p.add_argument("files", nargs="*", help="requirements*.txt or lock files (default: this machine)")
