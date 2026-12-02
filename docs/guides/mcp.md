@@ -24,3 +24,26 @@ What it does:
 
 First use is trusted: pinning cannot tell whether the first definition was honest.
 Streamable HTTP / SSE servers are not supported yet. `membra scan` reviews your MCP configs.
+
+## Rewrite client configs
+
+Instead of editing each client by hand, let Membra wrap the stdio servers it finds:
+
+```bash
+# Preview the exact changes
+membra mcp wrap --dry-run
+
+# Rewrite discovered JSON configs (keeps a .membra.bak next to each file)
+membra mcp wrap
+
+# Restore the original command/args
+membra mcp unwrap
+
+# Work with an explicit file or a different project directory
+membra mcp wrap --config ./mcp.json --project ./my-app
+```
+
+The command is idempotent: already-wrapped servers are skipped. TOML configs (for example
+Codex) are reported as skipped rather than rewritten with a lossy conversion — edit those
+manually using the JSON example above. Pass `--no-backup` only when you already have the
+config under version control.
