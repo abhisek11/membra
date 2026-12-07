@@ -28,6 +28,7 @@ gemini = ["google-genai>=1.0"]
 litellm = ["litellm>=1.83.7"]
 langchain = ["langchain>=1.0", "langgraph>=1.0"]
 langsmith = ["langsmith>=0.4"]
+opentelemetry = ["opentelemetry-api>=1.20", "opentelemetry-sdk>=1.20"]
 crewai = ["crewai>=1.15"]
 dev = ["pytest>=8", "ruff>=0.6", "build", "twine", "packaging"]
 
